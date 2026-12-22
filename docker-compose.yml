@@ -1,0 +1,35 @@
+# Local state services. Ports are bound to loopback and deliberately non-default.
+name: acprl
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16@sha256:a36250871de0833b8757561c72f2477ef1ddd1101afa4e617fb552e0de514c6b
+    environment:
+      POSTGRES_DB: acprl
+      POSTGRES_USER: acprl
+      POSTGRES_PASSWORD: ${ACPRL_POSTGRES_PASSWORD:-acprl-local}
+    ports: ["127.0.0.1:55434:5432"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acprl -d acprl"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    # noeviction: dropping stream entries would silently lose research tasks.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["redis-data:/data"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:

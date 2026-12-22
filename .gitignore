@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+dist/
+*.egg-info/
+.DS_Store
+
+# Scientific artifacts and runtime state stay out of Git (work order section 32).
+/artifacts/*
+!/artifacts/README.md
+/var/
+mlruns/
+mlflow.db
+*.pt
+*.safetensors
+*.npz
+
+node_modules/
+frontend/dist/
+.lake/

@@ -1,0 +1,14 @@
+# Human-approved resource ceilings (work order sections 25 and 26). Agents must never write this file.
+
+[memory]
+# RAM that must remain available after a model or worker has been admitted.
+reserved_headroom_gb = 3.0
+# Allowance for the KV cache and compute buffers on top of the model file size.
+inference_overhead_gb = 1.0
+
+[protection]
+# Crossing any of these puts the laboratory in Mode D: no new workloads are admitted.
+min_available_memory_gb = 2.0
+min_free_disk_gb = 50.0
+# macOS kern.memorystatus_vm_pressure_level: 1 normal, 2 warning, 4 critical.
+max_memory_pressure_level = 2

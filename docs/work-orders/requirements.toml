@@ -1,0 +1,99 @@
+# Requirements extracted from ACPRL-WO-001.md. IDs are R<section>-<number> and are never reused.
+# phase: the phase whose acceptance depends on the requirement.
+# verify: test | benchmark | inspection | review | endurance
+
+[requirements]
+R01-01 = { phase = 4, verify = "test", text = "Operate as an autonomous research organisation, not a conversational chatbot" }
+R01-02 = { phase = 4, verify = "endurance", text = "Independently generate hypotheses, design and run experiments, challenge findings and refine strategy" }
+R01-03 = { phase = 4, verify = "test", text = "Accumulate knowledge across sessions through persistent experimental memory" }
+R02-01 = { phase = 6, verify = "review", text = "Meet the section 2.3 KPIs after recalibrating volume targets to measured throughput" }
+R02-02 = { phase = 3, verify = "test", text = "Fewer than 1% of experiments are unjustified duplicates" }
+R02-03 = { phase = 1, verify = "test", text = "Recover from an orchestrator interruption within 5 minutes" }
+R03-01 = { phase = 4, verify = "test", text = "Never present hypotheses as facts, or mathematical consistency as physical realisability" }
+R03-02 = { phase = 4, verify = "test", text = "Never fabricate references or experimental results" }
+R03-03 = { phase = 4, verify = "test", text = "Never publish, or change acceptance criteria or security controls, without human authorisation" }
+R04-01 = { phase = 1, verify = "test", text = "Each of the 12 research programs has its own backlog, registry, history, allocation and criteria" }
+R04-02 = { phase = 4, verify = "test", text = "Unrestricted metric discovery stays disabled until RP-001 is complete" }
+R05-01 = { phase = 0, verify = "inspection", text = "Run entirely on the local Apple Silicon machine without cloud infrastructure" }
+R05-02 = { phase = 0, verify = "test", text = "Serve inference from local Ollama with an externally configurable model" }
+R05-03 = { phase = 0, verify = "benchmark", text = "Measure model availability, quantisation, memory, speed, structured output, tools, reasoning and context" }
+R05-04 = { phase = 0, verify = "test", text = "Another compatible local model can be substituted without architectural change" }
+R05-05 = { phase = 1, verify = "test", text = "All agents share one inference service and specialise through configuration" }
+R06-01 = { phase = 0, verify = "benchmark", text = "The section 6 technology stack is mutually compatible and pinned by lockfiles" }
+R06-02 = { phase = 0, verify = "test", text = "CPU execution remains available when GPU support or accuracy is inadequate" }
+R07-01 = { phase = 1, verify = "inspection", text = "Follow the layered architecture of section 7" }
+R08-01 = { phase = 4, verify = "test", text = "Implement all 16 agents with their profiles, tools and input/output contracts" }
+R08-02 = { phase = 1, verify = "test", text = "Agents exchange structured data rather than free-form conversation" }
+R09-01 = { phase = 1, verify = "test", text = "Versioned communication protocol with all section 9 fields and message types" }
+R09-02 = { phase = 1, verify = "test", text = "At-least-once delivery over Redis Streams with idempotent consumers" }
+R09-03 = { phase = 1, verify = "test", text = "PostgreSQL holds authoritative workflow state and persistent checkpoints" }
+R10-01 = { phase = 4, verify = "test", text = "Implement the section 10 research lifecycle in LangGraph" }
+R10-02 = { phase = 4, verify = "test", text = "Retain rejected candidates together with their rejection reasons" }
+R10-03 = { phase = 4, verify = "test", text = "Alternative workflows for theorems, literature analysis and reproduction" }
+R11-01 = { phase = 2, verify = "test", text = "Structured metric representation using a restricted expression grammar" }
+R11-02 = { phase = 2, verify = "benchmark", text = "Deterministic calculation of the 12 tensor quantities in section 11.2" }
+R11-03 = { phase = 2, verify = "test", text = "Every derivation records its sign, unit, constant and index conventions" }
+R11-04 = { phase = 2, verify = "test", text = "Keep derived stress-energy, matter-model solutions and realisability as separate stages" }
+R12-01 = { phase = 2, verify = "benchmark", text = "Implement the 16 deterministic constraint evaluators" }
+R12-02 = { phase = 2, verify = "test", text = "Five-valued results; sampling is never reported as universal proof" }
+R12-03 = { phase = 2, verify = "test", text = "Document energy-condition violations and never promote inadmissible candidates as viable" }
+R13-01 = { phase = 3, verify = "benchmark", text = "Six-tier evaluation funnel executed by deterministic workers, not by the LLM" }
+R13-02 = { phase = 3, verify = "test", text = "Multi-objective Pareto optimisation under controlled, comparable conditions" }
+R13-03 = { phase = 3, verify = "test", text = "Optimisation cannot profit from coordinate artefacts or numerical error" }
+R14-01 = { phase = 3, verify = "test", text = "Reusable PINN framework with the section 14 capabilities" }
+R14-02 = { phase = 3, verify = "test", text = "PINN solutions are verified by independent conventional methods" }
+R14-03 = { phase = 3, verify = "test", text = "Document GPU precision limits and validate on the CPU in float64 when required" }
+R15-01 = { phase = 3, verify = "benchmark", text = "Stage 1 reduced-order numerical models with demonstrated convergence" }
+R15-02 = { phase = 3, verify = "benchmark", text = "Stage 2 dynamical research with constraint monitoring" }
+R15-03 = { phase = 6, verify = "review", text = "Stage 3 feasibility study; remains experimental" }
+R16-01 = { phase = 3, verify = "test", text = "RL environment with constraint-aware rewards, seeds and baselines" }
+R16-02 = { phase = 3, verify = "test", text = "RL cannot modify physical laws or establish stability by itself" }
+R17-01 = { phase = 4, verify = "test", text = "Theorem workflow from pattern to conjecture, counterexample search and Lean 4 proof" }
+R17-02 = { phase = 4, verify = "test", text = "Reject proofs with placeholders, unapproved axioms or equivalent bypasses" }
+R18-01 = { phase = 2, verify = "test", text = "Retrieval adapters for arXiv, Crossref, OpenAlex and user documents" }
+R18-02 = { phase = 2, verify = "test", text = "Verify publication metadata and distinguish preprints from reviewed work" }
+R18-03 = { phase = 2, verify = "test", text = "Scientific RAG with equation preservation, citation checks and novelty assessment" }
+R18-04 = { phase = 2, verify = "test", text = "Versioned knowledge graph with the section 18.3 entities and relationships" }
+R19-01 = { phase = 1, verify = "test", text = "Implement the 28 primary tables with PostgreSQL as system of record" }
+R19-02 = { phase = 3, verify = "test", text = "Content-addressed artifact repository with SHA-256 integrity" }
+R20-01 = { phase = 4, verify = "test", text = "Classify every claim E0-E6 with independent evidence flags and all required fields" }
+R20-02 = { phase = 4, verify = "test", text = "LLM confidence never counts as evidence" }
+R21-01 = { phase = 4, verify = "test", text = "Verify significant findings with independent implementations or methods" }
+R21-02 = { phase = 4, verify = "test", text = "The Red Team can reject, and unresolved objections block promotion" }
+R22-01 = { phase = 3, verify = "test", text = "Every experiment produces a complete reproducibility manifest" }
+R22-02 = { phase = 4, verify = "test", text = "`acprl experiment reproduce` runs in isolation with justified tolerances" }
+R23-01 = { phase = 2, verify = "benchmark", text = "Pass the ten-part benchmark suite with sources, tolerances and independent validation" }
+R23-02 = { phase = 2, verify = "test", text = "A failed mandatory benchmark blocks dependent promotion" }
+R24-01 = { phase = 4, verify = "test", text = "The Research Director prioritises work using the seven section 24 factors" }
+R24-02 = { phase = 4, verify = "test", text = "The Director cannot change its own authority, ceilings or validation rules" }
+R25-01 = { phase = 4, verify = "test", text = "Autonomy levels 0-5 are enabled one at a time after acceptance of the level below" }
+R25-02 = { phase = 4, verify = "test", text = "Human approval is enforced for the six section 25 decisions" }
+R26-01 = { phase = 0, verify = "benchmark", text = "Establish memory limits by profiling" }
+R26-02 = { phase = 0, verify = "test", text = "Refuse new workloads when protection thresholds are exceeded (Mode D)" }
+R26-03 = { phase = 3, verify = "test", text = "Monitor all section 26.2 signals and schedule by workload class and mode" }
+R27-01 = { phase = 0, verify = "inspection", text = "No paid external LLM API" }
+R27-02 = { phase = 1, verify = "test", text = "Budgets, bounded retries, backoff, dead letters, circuit breakers and campaign expiry" }
+R27-03 = { phase = 1, verify = "test", text = "Retry infrastructure failures but never scientific failures" }
+R28-01 = { phase = 0, verify = "test", text = "OpenTelemetry instrumentation with the section 28 attributes" }
+R28-02 = { phase = 3, verify = "test", text = "MLflow records experiments, training and convergence" }
+R28-03 = { phase = 5, verify = "test", text = "Langfuse, Prometheus and Grafana hosted locally and individually optional" }
+R29-01 = { phase = 0, verify = "test", text = "Services bind to localhost by default" }
+R29-02 = { phase = 2, verify = "test", text = "Outbound network access is limited to approved retrieval services" }
+R29-03 = { phase = 1, verify = "test", text = "Role-based agent tool permissions; agents cannot read credentials" }
+R29-04 = { phase = 3, verify = "test", text = "Isolate generated code with no network and with CPU, memory, time and filesystem limits" }
+R29-05 = { phase = 2, verify = "test", text = "Protect against prompt injection from documents" }
+R29-06 = { phase = 1, verify = "test", text = "Audit events are append-only" }
+R30-01 = { phase = 5, verify = "test", text = "React command center with the 16 required modules and live updates" }
+R30-02 = { phase = 5, verify = "test", text = "The interface visibly separates verified, preliminary, rejected, inconclusive and unverified items" }
+R31-01 = { phase = 5, verify = "test", text = "Daily, weekly and discovery reports exported to Markdown, HTML, PDF and LaTeX" }
+R31-02 = { phase = 5, verify = "test", text = "Reports contain no unverified citations" }
+R32-01 = { phase = 0, verify = "inspection", text = "Create the section 32 repository structure" }
+R33-01 = { phase = 1, verify = "test", text = "Versioned REST API with the 20 endpoints and generated OpenAPI" }
+R33-02 = { phase = 1, verify = "test", text = "Mutation endpoints require authorisation and are audited" }
+R36-01 = { phase = 6, verify = "test", text = "Unit, integration, scientific, security and recovery test categories" }
+R36-02 = { phase = 6, verify = "endurance", text = "72-hour autonomous endurance test" }
+R37-01 = { phase = 6, verify = "inspection", text = "Backup, recovery and operational runbooks" }
+R37-02 = { phase = 6, verify = "review", text = "Research owner acceptance" }
+R39-01 = { phase = 0, verify = "inspection", text = "ADRs, traceability matrix and dependency-ordered backlog exist before features" }
+R39-02 = { phase = 0, verify = "benchmark", text = "Document measured performance and update capacity estimates" }
+R40-01 = { phase = 1, verify = "test", text = "Domain engines stay separate from the general orchestration framework" }

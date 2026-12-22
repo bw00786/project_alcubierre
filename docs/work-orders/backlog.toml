@@ -1,0 +1,99 @@
+# Implementation backlog. Epic -> story -> task; a task ID is <story>.<number>.
+# status: done | in_progress | todo | blocked. `needs` lists prerequisite tasks.
+
+[epics]
+P0-A = { title = "Reproducible development environment", owner = "Platform Engineering" }
+P0-B = { title = "Validated local inference", owner = "Platform Engineering" }
+P0-C = { title = "Measured capacity", owner = "Platform Engineering" }
+P1-A = { title = "Persistent research state", owner = "AI Platform Engineering" }
+P1-B = { title = "Agent communication and orchestration", owner = "AI Platform Engineering" }
+P1-C = { title = "Control API", owner = "AI Platform Engineering" }
+P2-A = { title = "Metric and tensor engine", owner = "Computational Physics Engineering" }
+P2-B = { title = "Constraints and benchmarks", owner = "Computational Physics Engineering" }
+P2-C = { title = "Literature and knowledge", owner = "Computational Physics Engineering" }
+P3-A = { title = "Safe execution and artifacts", owner = "Scientific Computing Engineering" }
+P3-B = { title = "High-volume search", owner = "Scientific Computing Engineering" }
+P3-C = { title = "Simulation and learning", owner = "Scientific Computing Engineering" }
+P4-A = { title = "Evidence and verification", owner = "Scientific Verification Engineering" }
+P4-B = { title = "Governed autonomy", owner = "Scientific Verification Engineering" }
+P5-A = { title = "Research Command Center", owner = "Application Engineering" }
+P5-B = { title = "Reporting and operations", owner = "Application Engineering" }
+P6-A = { title = "Hardening and acceptance", owner = "Research Director and Platform Engineering" }
+
+[stories]
+P0-A1 = "As an engineer, I can rebuild the same environment from the repository."
+P0-B1 = "As an agent developer, I have one safe path to the local model."
+P0-C1 = "As the project owner, I know what this machine can sustain."
+P1-A1 = "As a researcher, I find all research state intact after a restart."
+P1-B1 = "As an agent, I exchange validated messages that are never silently lost."
+P1-B2 = "As an operator, I see interrupted workflows resume by themselves."
+P1-C1 = "As an operator, I control campaigns through an audited API."
+P2-A1 = "As a physicist, I can define a metric safely and derive its geometry."
+P2-B1 = "As a physicist, I get honest constraint verdicts from a benchmarked engine."
+P2-C1 = "As a researcher, I can search verified literature and trace its relationships."
+P3-A1 = "As an operator, I can run generated experiments without risking the host."
+P3-B1 = "As a researcher, I can screen and optimise large metric families."
+P3-C1 = "As a researcher, I can simulate dynamics and train models with checked results."
+P4-A1 = "As a reviewer, I see only claims whose evidence has been independently challenged."
+P4-B1 = "As the project owner, I grant autonomy step by step and can revoke it."
+P5-A1 = "As the project owner, I run the laboratory from one control center."
+P5-B1 = "As the project owner, I receive reports I can trust."
+P6-A1 = "As the project owner, I have evidence that the laboratory runs unattended."
+
+[tasks]
+"P0-A1.1" = { status = "done", needs = [], reqs = ["R32-01", "R39-01"], title = "Repository structure, ADRs, traceability and backlog", accept = "scripts/render_planning.py --check passes in CI" }
+"P0-A1.2" = { status = "done", needs = ["P0-A1.1"], reqs = ["R06-01", "R06-02"], title = "Locked Python environment and library probes", accept = "Every section 6 Python library computes a known answer on this machine" }
+"P0-A1.3" = { status = "done", needs = ["P0-A1.1"], reqs = ["R05-01", "R29-01"], title = "PostgreSQL with pgvector, and Redis", accept = "Vector search and stream redelivery are proven; both listen on loopback only" }
+"P0-A1.4" = { status = "done", needs = ["P0-A1.1"], reqs = ["R28-01"], title = "Structured logs, traces and metrics", accept = "LLM calls emit spans with section 28 attributes without needing a collector" }
+"P0-B1.1" = { status = "done", needs = ["P0-A1.2", "P0-A1.4"], reqs = ["R05-02", "R05-04", "R27-01"], title = "Shared model gateway", accept = "Retry, timeout, budget, digest and repair behaviour is covered by tests" }
+"P0-B1.2" = { status = "blocked", needs = ["P0-B1.1"], reqs = ["R05-03"], title = "Model benchmark", accept = "Results for all eight section 5.2 questions are recorded with predefined thresholds" }
+"P0-C1.1" = { status = "done", needs = ["P0-A1.2"], reqs = ["R26-01", "R26-02"], title = "Host monitoring and admission control", accept = "The model is not loaded when headroom would be breached" }
+"P0-C1.2" = { status = "in_progress", needs = ["P0-B1.2", "P0-C1.1"], reqs = ["R39-02"], title = "Revised capacity estimates", accept = "docs/architecture/capacity.md derives each target from a measurement" }
+
+"P1-A1.1" = { status = "todo", needs = ["P0-A1.3"], reqs = ["R19-01"], title = "Alembic migrations for the 28 primary tables", accept = "Upgrade and downgrade succeed on an empty database and constraints reject invalid rows" }
+"P1-A1.2" = { status = "todo", needs = ["P1-A1.1"], reqs = ["R29-06"], title = "Append-only audit log", accept = "The application role cannot update or delete audit events" }
+"P1-A1.3" = { status = "todo", needs = ["P1-A1.1"], reqs = ["R04-01"], title = "Research program, hypothesis and experiment registries", accept = "The 12 programs load from config with isolated histories and versioned hypotheses" }
+"P1-B1.1" = { status = "todo", needs = ["P0-A1.1"], reqs = ["R09-01", "R08-02"], title = "Agent Communication Protocol v1", accept = "Messages with missing fields, unknown types or unsupported versions are rejected" }
+"P1-B1.2" = { status = "todo", needs = ["P1-B1.1", "P1-A1.1"], reqs = ["R09-02", "R27-02", "R27-03"], title = "Redis Streams task queue", accept = "Duplicate delivery has one effect; poison messages reach the dead-letter queue; scientific failures are not retried" }
+"P1-B1.3" = { status = "todo", needs = ["P1-B1.1", "P0-B1.1"], reqs = ["R05-05", "R29-03"], title = "Agent runtime, registry and tool permissions", accept = "An agent calling a tool outside its role is refused and audited" }
+"P1-B2.1" = { status = "todo", needs = ["P1-B1.2", "P1-B1.3"], reqs = ["R09-03", "R07-01", "R40-01"], title = "LangGraph orchestrator with PostgreSQL checkpoints", accept = "Domain engines are plugged in through interfaces; the orchestrator imports no physics" }
+"P1-B2.2" = { status = "todo", needs = ["P1-B2.1"], reqs = ["R02-03"], title = "Recovery manager", accept = "After SIGKILL at any node the workflow completes within 5 minutes without repeating effects" }
+"P1-C1.1" = { status = "todo", needs = ["P1-A1.2", "P1-B2.1"], reqs = ["R33-01", "R33-02"], title = "FastAPI gateway", accept = "Unauthorised mutations are refused and authorised ones are audited; endpoints without data say so" }
+
+"P2-A1.1" = { status = "todo", needs = ["P0-A1.2"], reqs = ["R11-01"], title = "Metric specification and restricted expression parser", accept = "Attribute access, calls outside the allowlist and oversized expressions are rejected; property tests find no escape" }
+"P2-A1.2" = { status = "todo", needs = ["P2-A1.1"], reqs = ["R11-02", "R11-03", "R11-04"], title = "Symbolic tensor engine", accept = "Tensor identities hold and results agree with EinsteinPy under recorded conventions" }
+"P2-A1.3" = { status = "todo", needs = ["P2-A1.2"], reqs = ["R11-02"], title = "Independent numerical tensor engine", accept = "Finite-difference results converge to the symbolic ones at the expected order" }
+"P2-B1.1" = { status = "todo", needs = ["P2-A1.3"], reqs = ["R12-01", "R12-02", "R12-03"], title = "Constraint evaluators", accept = "Known violating and satisfying metrics are classified correctly; sampled passes report INCONCLUSIVE" }
+"P2-B1.2" = { status = "todo", needs = ["P2-A1.3", "P2-B1.1"], reqs = ["R23-01"], title = "Ten-part benchmark suite", accept = "Every benchmark passes with its source, tolerance and independent check recorded" }
+"P2-B1.3" = { status = "todo", needs = ["P2-B1.2", "P1-A1.3"], reqs = ["R23-02"], title = "Benchmark gate and RP-001 baseline", accept = "Breaking a benchmark blocks promotion; the Alcubierre energy violations are reproduced" }
+"P2-C1.1" = { status = "todo", needs = ["P1-A1.1"], reqs = ["R18-01", "R18-02", "R29-02"], title = "Literature adapters with an egress allowlist", accept = "Invented identifiers are rejected and hosts outside the allowlist are unreachable" }
+"P2-C1.2" = { status = "todo", needs = ["P2-C1.1"], reqs = ["R18-03", "R29-05"], title = "Scientific RAG", accept = "Equations survive ingestion; an injection corpus triggers no tool calls" }
+"P2-C1.3" = { status = "todo", needs = ["P2-C1.1"], reqs = ["R18-04"], title = "Knowledge graph", accept = "Every relationship has provenance and past versions can be queried" }
+
+"P3-A1.1" = { status = "todo", needs = ["P1-B1.2"], reqs = ["R29-04"], title = "Sandboxed scientific workers", accept = "Network, filesystem, fork-bomb and memory-exhaustion escapes fail" }
+"P3-A1.2" = { status = "todo", needs = ["P1-A1.1"], reqs = ["R19-02", "R22-01"], title = "Artifact store and reproducibility manifests", accept = "Tampering is detected and an incomplete manifest blocks acceptance" }
+"P3-A1.3" = { status = "todo", needs = ["P0-C1.1", "P1-B1.2"], reqs = ["R26-03"], title = "Resource-aware scheduler, modes A-D", accept = "Heavy work unloads the model, runs, then restores it without breaching limits" }
+"P3-A1.4" = { status = "todo", needs = ["P3-A1.2"], reqs = ["R28-02"], title = "MLflow tracking", accept = "Runs link to manifests and artifacts by hash" }
+"P3-B1.1" = { status = "todo", needs = ["P2-B1.3", "P3-A1.2", "P3-A1.3"], reqs = ["R13-01", "R02-02"], title = "Multi-fidelity funnel with deduplication", accept = "One million candidates are screened, every rejection has a reason and duplicates are detected" }
+"P3-B1.2" = { status = "todo", needs = ["P3-B1.1"], reqs = ["R13-02", "R13-03"], title = "Pareto optimisation", accept = "A planted grid-exploiting candidate is rejected by re-evaluation at higher resolution" }
+"P3-C1.1" = { status = "todo", needs = ["P2-B1.2", "P3-A1.2"], reqs = ["R15-01", "R15-02"], title = "Numerical simulation, stages 1 and 2", accept = "Observed convergence order matches theory and constraint violation stays bounded" }
+"P3-C1.2" = { status = "todo", needs = ["P3-A1.4", "P3-C1.1"], reqs = ["R14-01", "R14-02", "R14-03"], title = "PINN framework", accept = "A low-loss but wrong solution fails independent float64 validation" }
+"P3-C1.3" = { status = "todo", needs = ["P3-C1.1"], reqs = ["R16-01", "R16-02"], title = "RL research environment", accept = "Seeded runs reproduce, baselines are reported and no stability claim can be emitted" }
+
+"P4-A1.1" = { status = "todo", needs = ["P3-A1.2"], reqs = ["R20-01", "R20-02", "R03-01"], title = "Claims and evidence classification", accept = "A claim cannot exceed the level its evidence supports; model confidence has no effect" }
+"P4-A1.2" = { status = "todo", needs = ["P4-A1.1", "P3-C1.1"], reqs = ["R21-01", "R22-02"], title = "Independent verification and reproduction", accept = "Verification using the same engine as the original is refused" }
+"P4-A1.3" = { status = "todo", needs = ["P4-A1.2"], reqs = ["R21-02", "R10-02"], title = "Scientific Red Team", accept = "Planted sign, coordinate and convergence errors are caught and block promotion" }
+"P4-A1.4" = { status = "blocked", needs = ["P4-A1.1"], reqs = ["R17-01", "R17-02"], title = "Lean 4 theorem pipeline (needs approval to install Lean)", accept = "Proofs using sorry, or axioms outside the allowlist, are rejected" }
+"P4-B1.1" = { status = "todo", needs = ["P1-C1.1"], reqs = ["R25-01", "R25-02", "R03-03"], title = "Approval gates and autonomy levels", accept = "No agent credential can approve a request or raise an autonomy level" }
+"P4-B1.2" = { status = "todo", needs = ["P4-A1.3", "P4-B1.1", "P2-C1.3", "P3-B1.2"], reqs = ["R10-01", "R10-03", "R08-01", "R01-01"], title = "Full research lifecycle and remaining agents", accept = "A campaign runs end to end and every one of the 16 agent contracts is exercised" }
+"P4-B1.3" = { status = "todo", needs = ["P4-B1.2"], reqs = ["R24-01", "R24-02", "R04-02", "R01-02", "R01-03", "R03-02"], title = "Autonomous Research Director", accept = "Past failures change later priorities; attempts to alter its own limits are refused" }
+
+"P5-A1.1" = { status = "todo", needs = ["P1-C1.1"], reqs = ["R30-01", "R30-02"], title = "Command center shell, mission control and live events", accept = "Start, pause and stop work from the browser and evidence status is always visible" }
+"P5-A1.2" = { status = "todo", needs = ["P5-A1.1", "P4-B1.2"], reqs = ["R30-01"], title = "Scientific, review and approval modules", accept = "All 16 modules show live data from a completed campaign" }
+"P5-B1.1" = { status = "todo", needs = ["P4-A1.1", "P2-C1.1"], reqs = ["R31-01", "R31-02"], title = "Report generation", accept = "A report with an unverified citation cannot be exported" }
+"P5-B1.2" = { status = "todo", needs = ["P0-A1.4", "P3-A1.3"], reqs = ["R28-03"], title = "Optional observability stack", accept = "Each service can be disabled alone and its measured memory is documented" }
+
+"P6-A1.1" = { status = "todo", needs = ["P4-B1.3", "P5-A1.2"], reqs = ["R36-01"], title = "Security and recovery test campaign", accept = "All section 36 security and recovery scenarios pass" }
+"P6-A1.2" = { status = "todo", needs = ["P6-A1.1", "P5-B1.2"], reqs = ["R36-02"], title = "72-hour endurance test", accept = "No unrecoverable failure and no resource limit breach" }
+"P6-A1.3" = { status = "todo", needs = ["P3-C1.1"], reqs = ["R15-03"], title = "Advanced numerical relativity feasibility study", accept = "An ADR recommends for or against it using measured cost" }
+"P6-A1.4" = { status = "todo", needs = ["P6-A1.2", "P5-B1.1"], reqs = ["R02-01", "R37-01", "R37-02"], title = "Runbooks, first research report and owner acceptance", accept = "The owner signs the section 37 checklist" }
